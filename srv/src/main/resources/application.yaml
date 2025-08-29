@@ -1,0 +1,37 @@
+spring:
+  config.activate.on-profile: default
+  sql.init.platform: h2
+  web.resources.static-locations: file:./app/
+cds:
+  data-source.auto-config.enabled: false  
+  security:
+    authorization:
+      ams:
+        test-sources: ""
+    mock.users:
+      alice:
+        roles: [ admin, support ]
+      bob:
+        roles: [ support ]
+---
+spring:
+  config.activate.on-profile: cloud
+  sql.init.schema-locations: classpath:schema-h2.sql
+logging:
+  level:
+    com.sap.cloud.security.ams: DEBUG
+    com.sap.cloud.security.ams.dcl.capsupport: DEBUG        
+---
+management:
+  endpoint:
+    health:
+      show-components: always
+      probes.enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    defaults.enabled: false
+    ping.enabled: true
+    db.enabled: true
